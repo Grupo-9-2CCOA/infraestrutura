@@ -284,8 +284,7 @@ repositório** (por exemplo em `~/.secrets/google-calendar-key.json`) e informe 
 caminho em `google_calendar_credentials_file`. O Terraform grava o conteúdo no
 Secrets Manager durante o `apply`, e a Lambda passa a autenticar sem nenhum passo
 manual. Como o valor fica em texto puro no `terraform.tfstate`, proteja esse
-arquivo. Alternativamente, crie o secret fora do Terraform e informe apenas o ARN
-em `google_calendar_secret_arn`.
+arquivo.
 
 > A credencial AWS configurada localmente precisa estar válida antes de `plan`
 > ou `apply`. A infraestrutura não é criada pelos workflows das aplicações.
