@@ -60,9 +60,6 @@ chmod 0644 /etc/cron.d/mysql-backup
 systemctl enable cron >/dev/null 2>&1 || true
 systemctl restart cron
 
-# Run once after the database is reachable so the administrator receives a
-# first success/failure notification. Failures are reported by SNS and do not
-# interrupt the instance bootstrap.
 for attempt in $(seq 1 60); do
   if (echo > /dev/tcp/${mysql_private_ip}/3306) >/dev/null 2>&1; then
     break

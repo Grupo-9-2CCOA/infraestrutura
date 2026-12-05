@@ -4,7 +4,8 @@
 *.tfvars
 !terraform.tfvars.example
 *.tfplan
-tfplan
+tfplan*
+*.bak
 crash.log
 crash.*.log
 *.pem

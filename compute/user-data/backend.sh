@@ -10,7 +10,6 @@ systemctl enable --now docker
 if [ '${install_rabbitmq}' = "true" ]; then
   apt-get install -y rabbitmq-server
 
-  # RabbitMQ must accept connections from the Lambda consumer over the VPC.
   mkdir -p /etc/rabbitmq
   cat > /etc/rabbitmq/rabbitmq.conf <<EOF
 listeners.tcp.default = 5672
