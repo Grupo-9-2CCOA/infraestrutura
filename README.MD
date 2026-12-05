@@ -289,6 +289,37 @@ arquivo.
 > A credencial AWS configurada localmente precisa estar válida antes de `plan`
 > ou `apply`. A infraestrutura não é criada pelos workflows das aplicações.
 
+### Domínio próprio com HTTPS (opcional)
+
+Sem domínio, o sistema é acessado pelo endereço do ALB (`alb_dns_name`) em HTTP.
+Para usar um domínio próprio, como `docescomamor.app`:
+
+1. Solicite um certificado gratuito no ACM, na mesma região do ALB, para o
+   domínio e para o `www`, com validação por DNS:
+
+   ```bash
+   aws acm request-certificate --region us-east-1 --domain-name docescomamor.app --subject-alternative-names www.docescomamor.app --validation-method DNS
+   ```
+
+2. Cadastre no provedor do domínio os registros CNAME exibidos por
+   `aws acm describe-certificate` e aguarde o status `ISSUED`.
+3. Informe no `terraform.tfvars` o ARN do certificado e o domínio:
+
+   ```hcl
+   alb_certificate_arn = "arn:aws:acm:us-east-1:<conta>:certificate/<id>"
+   app_domain          = "docescomamor.app"
+   ```
+
+4. Execute `terraform apply` e aponte o domínio para o valor de
+   `terraform output alb_dns_name`: um CNAME para o `www` e um ALIAS ou ANAME
+   para o domínio raiz, conforme o provedor permitir.
+
+Com o certificado, o ALB passa a atender em HTTPS e redireciona o HTTP para
+HTTPS. Com o domínio, o backend aceita esse endereço no CORS e marca o cookie de
+login como `Secure`. Sem essas variáveis, nada muda. Sempre que o ambiente for
+recriado, o endereço do ALB muda e os registros do domínio precisam ser
+atualizados.
+
 Para remover os recursos provisionados:
 
 ```bash

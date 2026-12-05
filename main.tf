@@ -59,6 +59,8 @@ module "compute" {
   frontend_image_uri     = local.resolved_frontend_image_uri
   instance_profile_name  = local.ec2_instance_profile_name
   jwt_secret             = random_id.jwt_secret.b64_std
+  cookie_secure          = var.alb_certificate_arn != null
+  cors_allowed_origins   = var.app_domain == "" ? "" : "https://${var.app_domain},https://www.${var.app_domain}"
   mysql_database         = var.mysql_database
   mysql_user             = var.mysql_user
   mysql_password         = var.mysql_password

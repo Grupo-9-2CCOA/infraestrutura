@@ -46,7 +46,10 @@ SPRING_RABBITMQ_HOST=${rabbitmq_host}
 SPRING_RABBITMQ_PORT=5672
 SPRING_RABBITMQ_USERNAME=guest
 SPRING_RABBITMQ_PASSWORD=guest
-COOKIE_SECURE=false
+COOKIE_SECURE=${cookie_secure}
+%{ if cors_allowed_origins != "" ~}
+CORS_ALLOWED_ORIGINS=${cors_allowed_origins}
+%{ endif ~}
 ENV
 chmod 600 /etc/doces-com-amor/backend.env
 unset MYSQL_PASSWORD JWT_SECRET
