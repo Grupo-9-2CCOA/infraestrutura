@@ -149,3 +149,15 @@ variable "backup_schedule" {
   description = "Cron expression used to run the daily MySQL backup."
   type        = string
 }
+
+variable "cookie_secure" {
+  description = "Marks the authentication cookie as Secure. Enable only when the site is served over HTTPS."
+  type        = bool
+  default     = false
+}
+
+variable "cors_allowed_origins" {
+  description = "Comma-separated origins allowed by the backend CORS policy. Empty keeps the backend default."
+  type        = string
+  default     = ""
+}

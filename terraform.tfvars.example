@@ -36,6 +36,7 @@ mysql_password = "ALTERAR_LOCALMENTE"
 
 # Optional: create the HTTPS listener with an already validated ACM certificate.
 # alb_certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/uuid"
+# app_domain          = "docescomamor.app"
 
 # Optional: creates an email subscription that must be confirmed by the recipient.
 # alarm_email = "alerts@example.com"

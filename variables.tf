@@ -211,6 +211,12 @@ variable "alb_certificate_arn" {
   nullable    = true
 }
 
+variable "app_domain" {
+  description = "Optional public domain served over HTTPS, such as docescomamor.app. Used together with alb_certificate_arn."
+  type        = string
+  default     = ""
+}
+
 variable "alarm_email" {
   description = "Optional email address subscribed to the SNS alarm topic. Confirmation is required."
   type        = string
