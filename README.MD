@@ -67,6 +67,7 @@ A infraestrutura é composta por:
 - 2 instâncias EC2 para Backend;
 - 1 instância EC2 para MySQL;
 - 1 instância EC2 dedicada ao backup diário do MySQL;
+- 1 cache Redis executado na instância Backend A;
 - 1 Application Load Balancer;
 - Internet Gateway;
 - NAT Gateway;
@@ -126,6 +127,9 @@ MySQL
 ```
 
 O MySQL aceita conexões na porta `3306` somente das instâncias de Backend.
+
+O Redis (cache) aceita conexões na porta `6379` somente do Backend B; o Backend
+A acessa o próprio cache pela interface local do Docker.
 
 As instâncias de Backend e MySQL não possuem exposição direta à internet.
 
@@ -194,6 +198,24 @@ Para restaurar um backup:
 aws s3 cp s3://<bucket>/mysql-backups/AAAA-MM-DD/mysql-backup-AAAA-MM-DD.sql .
 mysql -h <host> -u <usuario> -p < mysql-backup-AAAA-MM-DD.sql
 ```
+
+## Cache com Redis
+
+O Backend utiliza Redis para cachear o dashboard de relatórios e a listagem
+inicial de pedidos. Para manter o mesmo padrão de hospedagem adotado pelo
+RabbitMQ, o Redis é provisionado pela `user-data` da instância **Backend A**
+(`compute/user-data/backend.sh`) e escuta na porta `6379`.
+
+- O Backend A acessa o cache via `host.docker.internal`.
+- O Backend B acessa o cache pelo IP privado do Backend A.
+- O Security Group do Backend A aceita a porta `6379` apenas do Backend B.
+- As variáveis `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD` e
+  `CACHE_TTL_SECONDS` são gravadas no `backend.env` de cada instância.
+
+Os valores são ajustáveis pelas variáveis Terraform `redis_port` (padrão
+`6379`) e `cache_ttl_seconds` (padrão `300`). O Actuator não trata o Redis como
+dependência crítica: se o cache ficar indisponível, o Backend consulta o MySQL
+diretamente e registra a falha em log.
 
 ## Pré-requisitos
 

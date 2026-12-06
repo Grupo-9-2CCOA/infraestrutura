@@ -18,6 +18,7 @@ module "security" {
   vpc_cidr      = var.vpc_cidr
   frontend_port = var.frontend_port
   backend_port  = var.backend_port
+  redis_port    = var.redis_port
 }
 
 module "backup" {
@@ -54,6 +55,8 @@ module "compute" {
   mysql_instance_type    = var.mysql_instance_type
   frontend_port          = var.frontend_port
   backend_port           = var.backend_port
+  redis_port             = var.redis_port
+  cache_ttl_seconds      = var.cache_ttl_seconds
   aws_region             = var.aws_region
   backend_image_uri      = local.resolved_backend_image_uri
   frontend_image_uri     = local.resolved_frontend_image_uri

@@ -26,9 +26,10 @@ resource "aws_instance" "mysql" {
   iam_instance_profile   = var.instance_profile_name
 
   user_data = templatefile("${path.module}/user-data/mysql.sh", {
-    mysql_database     = var.mysql_database
-    mysql_user         = var.mysql_user
-    mysql_password_b64 = base64encode(var.mysql_password)
+    mysql_database       = var.mysql_database
+    mysql_user           = var.mysql_user
+    mysql_password_b64   = base64encode(var.mysql_password)
+    seed_pedidos_sql_b64 = filebase64("${path.module}/scripts/seed_pedidos_100.sql")
   })
   user_data_replace_on_change = true
 
@@ -156,6 +157,10 @@ resource "aws_instance" "backend_a" {
     jwt_secret_b64     = base64encode(var.jwt_secret)
     rabbitmq_host      = "host.docker.internal"
     install_rabbitmq   = "true"
+    redis_host         = "host.docker.internal"
+    redis_port         = var.redis_port
+    cache_ttl_seconds  = var.cache_ttl_seconds
+    install_redis      = "true"
   })
   user_data_replace_on_change = true
 
@@ -193,6 +198,10 @@ resource "aws_instance" "backend_b" {
     jwt_secret_b64     = base64encode(var.jwt_secret)
     rabbitmq_host      = aws_instance.backend_a.private_ip
     install_rabbitmq   = "false"
+    redis_host         = aws_instance.backend_a.private_ip
+    redis_port         = var.redis_port
+    cache_ttl_seconds  = var.cache_ttl_seconds
+    install_redis      = "false"
   })
   user_data_replace_on_change = true
 

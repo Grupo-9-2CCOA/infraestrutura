@@ -26,3 +26,8 @@ MYSQL_CONFIG
 
 systemctl enable mysql
 systemctl restart mysql
+
+# Seed inicial de pedidos (100 registros) para bootstrap da infraestrutura.
+install -d -m 0700 /opt/mysql-seed
+printf '%s' '${seed_pedidos_sql_b64}' | base64 --decode > /opt/mysql-seed/seed_pedidos_100.sql
+mysql --protocol=socket < /opt/mysql-seed/seed_pedidos_100.sql

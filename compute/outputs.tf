@@ -48,6 +48,11 @@ output "backend_b_private_ip" {
   value       = aws_instance.backend_b.private_ip
 }
 
+output "redis_host" {
+  description = "Private IP that serves the Redis cache (backend A)."
+  value       = aws_instance.backend_a.private_ip
+}
+
 output "instance_ids" {
   description = "Map of logical instance names to EC2 instance IDs."
   value = {

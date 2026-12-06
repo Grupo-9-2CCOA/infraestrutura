@@ -26,6 +26,23 @@ EOF
   rabbitmqctl set_permissions -p / guest ".*" ".*" ".*"
 fi
 
+if [ '${install_redis}' = "true" ]; then
+  apt-get install -y redis-server
+
+  # Redis must accept connections from the peer backend over the VPC.
+  cat >> /etc/redis/redis.conf <<'REDIS_EOF'
+bind 0.0.0.0
+protected-mode no
+REDIS_EOF
+
+  systemctl enable redis-server
+  systemctl restart redis-server
+  for attempt in $(seq 1 30); do
+    redis-cli ping >/dev/null 2>&1 && break
+    sleep 2
+  done
+fi
+
 curl --fail --silent --show-error \
   'https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip' \
   --output /tmp/awscliv2.zip
@@ -47,6 +64,13 @@ SPRING_RABBITMQ_HOST='${rabbitmq_host}'
 SPRING_RABBITMQ_PORT=5672
 SPRING_RABBITMQ_USERNAME=guest
 SPRING_RABBITMQ_PASSWORD=guest
+REDIS_HOST='${redis_host}'
+REDIS_PORT=${redis_port}
+REDIS_PASSWORD=
+CACHE_TTL_SECONDS=${cache_ttl_seconds}
+SPRING_DATA_REDIS_TIMEOUT=2s
+SPRING_DATA_REDIS_CONNECT_TIMEOUT=2s
+MANAGEMENT_HEALTH_REDIS_ENABLED=false
 COOKIE_SECURE=false
 ENV
 chmod 600 /etc/doces-com-amor/backend.env

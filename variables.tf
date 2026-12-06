@@ -87,6 +87,18 @@ variable "backend_port" {
   default     = 8080
 }
 
+variable "redis_port" {
+  description = "TCP port served by the Redis cache."
+  type        = number
+  default     = 6379
+}
+
+variable "cache_ttl_seconds" {
+  description = "TTL in seconds applied to cached dashboard and order-list entries."
+  type        = number
+  default     = 300
+}
+
 variable "raw_bucket_name" {
   description = "Optional existing S3 bucket name to store raw Google Calendar events."
   type        = string

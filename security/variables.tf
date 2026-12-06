@@ -23,3 +23,8 @@ variable "backend_port" {
   type        = number
 }
 
+variable "redis_port" {
+  description = "Redis cache port."
+  type        = number
+}
+

@@ -274,3 +274,13 @@ resource "aws_security_group_rule" "backend_a_amqp_from_backend_b" {
   security_group_id        = aws_security_group.backend_a.id
   source_security_group_id = aws_security_group.backend_b.id
 }
+
+resource "aws_security_group_rule" "backend_a_redis_from_backend_b" {
+  type                     = "ingress"
+  description              = "Redis cache from backend B"
+  from_port                = var.redis_port
+  to_port                  = var.redis_port
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.backend_a.id
+  source_security_group_id = aws_security_group.backend_b.id
+}

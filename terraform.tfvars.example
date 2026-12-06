@@ -55,3 +55,7 @@ mysql_password = "ALTERAR_LOCALMENTE"
 # backup_schedule    = "0 3 * * *"
 # backup_retention_days = 30
 # backup_instance_type  = "t3.micro"
+
+# Optional: Redis cache served by Backend A.
+# redis_port        = 6379
+# cache_ttl_seconds = 300

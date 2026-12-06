@@ -43,3 +43,8 @@ output "mysql_backup_instance_id" {
   description = "ID of the EC2 instance that runs the daily MySQL backup."
   value       = module.compute.backup_instance_id
 }
+
+output "redis_endpoint" {
+  description = "Private endpoint (host:port) of the Redis cache served by backend A."
+  value       = "${module.compute.redis_host}:${var.redis_port}"
+}

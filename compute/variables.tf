@@ -149,3 +149,13 @@ variable "backup_schedule" {
   description = "Cron expression used to run the daily MySQL backup."
   type        = string
 }
+
+variable "redis_port" {
+  description = "TCP port served by the Redis cache."
+  type        = number
+}
+
+variable "cache_ttl_seconds" {
+  description = "TTL in seconds applied to cached entries in Redis."
+  type        = number
+}
