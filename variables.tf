@@ -137,13 +137,6 @@ variable "frontend_repository_name" {
   default     = "doces-com-amor-frontend"
 }
 
-variable "google_calendar_secret_arn" {
-  description = "Optional Secrets Manager ARN whose SecretString is the Google Calendar service-account JSON."
-  type        = string
-  default     = null
-  nullable    = true
-}
-
 variable "google_calendar_id" {
   description = "Google Calendar identifier used by the application."
   type        = string
@@ -228,6 +221,12 @@ variable "alb_certificate_arn" {
   type        = string
   default     = null
   nullable    = true
+}
+
+variable "app_domain" {
+  description = "Optional public domain served over HTTPS, such as docescomamor.app. Used together with alb_certificate_arn."
+  type        = string
+  default     = ""
 }
 
 variable "alarm_email" {

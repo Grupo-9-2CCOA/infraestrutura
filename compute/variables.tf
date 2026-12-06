@@ -159,3 +159,15 @@ variable "cache_ttl_seconds" {
   description = "TTL in seconds applied to cached entries in Redis."
   type        = number
 }
+
+variable "cookie_secure" {
+  description = "Marks the authentication cookie as Secure. Enable only when the site is served over HTTPS."
+  type        = bool
+  default     = false
+}
+
+variable "cors_allowed_origins" {
+  description = "Comma-separated origins allowed by the backend CORS policy. Empty keeps the backend default."
+  type        = string
+  default     = ""
+}

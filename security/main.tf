@@ -123,6 +123,7 @@ resource "aws_security_group" "backend_a" {
 
   lifecycle {
     create_before_destroy = true
+    ignore_changes        = [ingress]
   }
 }
 
@@ -153,6 +154,7 @@ resource "aws_security_group" "backend_b" {
 
   lifecycle {
     create_before_destroy = true
+    ignore_changes        = [ingress]
   }
 }
 

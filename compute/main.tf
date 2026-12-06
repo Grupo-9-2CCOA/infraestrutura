@@ -147,20 +147,22 @@ resource "aws_instance" "backend_a" {
   iam_instance_profile   = var.instance_profile_name
 
   user_data = templatefile("${path.module}/user-data/backend.sh", {
-    aws_region         = var.aws_region
-    backend_image_uri  = var.backend_image_uri
-    backend_port       = var.backend_port
-    mysql_private_ip   = aws_instance.mysql.private_ip
-    mysql_database     = var.mysql_database
-    mysql_user         = var.mysql_user
-    mysql_password_b64 = base64encode(var.mysql_password)
-    jwt_secret_b64     = base64encode(var.jwt_secret)
-    rabbitmq_host      = "host.docker.internal"
-    install_rabbitmq   = "true"
-    redis_host         = "host.docker.internal"
-    redis_port         = var.redis_port
-    cache_ttl_seconds  = var.cache_ttl_seconds
-    install_redis      = "true"
+    aws_region           = var.aws_region
+    backend_image_uri    = var.backend_image_uri
+    backend_port         = var.backend_port
+    mysql_private_ip     = aws_instance.mysql.private_ip
+    mysql_database       = var.mysql_database
+    mysql_user           = var.mysql_user
+    mysql_password_b64   = base64encode(var.mysql_password)
+    jwt_secret_b64       = base64encode(var.jwt_secret)
+    rabbitmq_host        = "host.docker.internal"
+    install_rabbitmq     = "true"
+    cookie_secure        = var.cookie_secure
+    cors_allowed_origins = var.cors_allowed_origins
+    redis_host           = "host.docker.internal"
+    redis_port           = var.redis_port
+    cache_ttl_seconds    = var.cache_ttl_seconds
+    install_redis        = "true"
   })
   user_data_replace_on_change = true
 
@@ -188,20 +190,22 @@ resource "aws_instance" "backend_b" {
   iam_instance_profile   = var.instance_profile_name
 
   user_data = templatefile("${path.module}/user-data/backend.sh", {
-    aws_region         = var.aws_region
-    backend_image_uri  = var.backend_image_uri
-    backend_port       = var.backend_port
-    mysql_private_ip   = aws_instance.mysql.private_ip
-    mysql_database     = var.mysql_database
-    mysql_user         = var.mysql_user
-    mysql_password_b64 = base64encode(var.mysql_password)
-    jwt_secret_b64     = base64encode(var.jwt_secret)
-    rabbitmq_host      = aws_instance.backend_a.private_ip
-    install_rabbitmq   = "false"
-    redis_host         = aws_instance.backend_a.private_ip
-    redis_port         = var.redis_port
-    cache_ttl_seconds  = var.cache_ttl_seconds
-    install_redis      = "false"
+    aws_region           = var.aws_region
+    backend_image_uri    = var.backend_image_uri
+    backend_port         = var.backend_port
+    mysql_private_ip     = aws_instance.mysql.private_ip
+    mysql_database       = var.mysql_database
+    mysql_user           = var.mysql_user
+    mysql_password_b64   = base64encode(var.mysql_password)
+    jwt_secret_b64       = base64encode(var.jwt_secret)
+    rabbitmq_host        = aws_instance.backend_a.private_ip
+    install_rabbitmq     = "false"
+    cookie_secure        = var.cookie_secure
+    cors_allowed_origins = var.cors_allowed_origins
+    redis_host           = aws_instance.backend_a.private_ip
+    redis_port           = var.redis_port
+    cache_ttl_seconds    = var.cache_ttl_seconds
+    install_redis        = "false"
   })
   user_data_replace_on_change = true
 

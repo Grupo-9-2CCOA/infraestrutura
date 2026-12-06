@@ -34,11 +34,9 @@ mysql_password = "ALTERAR_LOCALMENTE"
 # The value is persisted in terraform.tfstate, so protect the state file.
 # google_calendar_credentials_file = "C:/Users/you/.secrets/google-calendar-key.json"
 
-# Optional: use a secret created/managed outside Terraform instead.
-# google_calendar_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:google-calendar"
-
 # Optional: create the HTTPS listener with an already validated ACM certificate.
 # alb_certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/uuid"
+# app_domain          = "docescomamor.app"
 
 # Optional: creates an email subscription that must be confirmed by the recipient.
 # alarm_email = "alerts@example.com"

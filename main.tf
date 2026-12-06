@@ -62,6 +62,8 @@ module "compute" {
   frontend_image_uri     = local.resolved_frontend_image_uri
   instance_profile_name  = local.ec2_instance_profile_name
   jwt_secret             = random_id.jwt_secret.b64_std
+  cookie_secure          = var.alb_certificate_arn != null
+  cors_allowed_origins   = var.app_domain == "" ? "" : "https://${var.app_domain},https://www.${var.app_domain}"
   mysql_database         = var.mysql_database
   mysql_user             = var.mysql_user
   mysql_password         = var.mysql_password
@@ -107,7 +109,6 @@ module "lambda_consumer" {
   source = "./lambda-consumer"
 
   project_name                     = var.project_name
-  vpc_id                           = module.network.vpc_id
   private_subnet_ids               = [module.network.backend_subnet_a_id, module.network.backend_subnet_b_id]
   lambda_security_group_id         = module.security.lambda_consumer_sg_id
   rabbitmq_host                    = module.compute.backend_a_private_ip

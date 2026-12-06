@@ -10,7 +10,6 @@ systemctl enable --now docker
 if [ '${install_rabbitmq}' = "true" ]; then
   apt-get install -y rabbitmq-server
 
-  # RabbitMQ must accept connections from the Lambda consumer over the VPC.
   mkdir -p /etc/rabbitmq
   cat > /etc/rabbitmq/rabbitmq.conf <<EOF
 listeners.tcp.default = 5672
@@ -60,7 +59,7 @@ SPRING_DATASOURCE_USERNAME=${mysql_user}
 SPRING_DATASOURCE_PASSWORD=$MYSQL_PASSWORD
 JWT_SECRET=$JWT_SECRET
 JWT_VALIDITY=3600
-SPRING_RABBITMQ_HOST='${rabbitmq_host}'
+SPRING_RABBITMQ_HOST=${rabbitmq_host}
 SPRING_RABBITMQ_PORT=5672
 SPRING_RABBITMQ_USERNAME=guest
 SPRING_RABBITMQ_PASSWORD=guest
@@ -71,7 +70,10 @@ CACHE_TTL_SECONDS=${cache_ttl_seconds}
 SPRING_DATA_REDIS_TIMEOUT=2s
 SPRING_DATA_REDIS_CONNECT_TIMEOUT=2s
 MANAGEMENT_HEALTH_REDIS_ENABLED=false
-COOKIE_SECURE=false
+COOKIE_SECURE=${cookie_secure}
+%{ if cors_allowed_origins != "" ~}
+CORS_ALLOWED_ORIGINS=${cors_allowed_origins}
+%{ endif ~}
 ENV
 chmod 600 /etc/doces-com-amor/backend.env
 unset MYSQL_PASSWORD JWT_SECRET
